@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { WeatherData } from "../types/weather";
 import { WeatherCard } from "./WeatherCard";
@@ -44,7 +44,41 @@ describe("WeatherCard", () => {
     expect(card).toHaveTextContent("24°C");
     expect(card).toHaveTextContent("Sensação: 25°C");
     expect(card).toHaveTextContent("Principalmente limpo");
+    expect(
+      within(card).getByRole("img", { name: "Principalmente limpo" }),
+    ).toHaveTextContent("🌤️");
     expect(card).toHaveTextContent("Vento: 10 km/h");
     expect(card).toHaveTextContent("Umidade: 62%");
+  });
+
+  it("CA5.1-CA5.3: apresenta data, temperaturas e condição WMO para cada dia", () => {
+    render(<WeatherCard data={weather} />);
+
+    const forecast = screen.getByRole("region", {
+      name: "Previsão de 7 dias para São Paulo",
+    });
+    const days = within(forecast).getAllByRole("listitem");
+    expect(days).toHaveLength(7);
+
+    const expected = [
+      ["18/12/2026", "29°C", "20°C", "Céu limpo", "☀️"],
+      ["19/12/2026", "28°C", "19°C", "Principalmente limpo", "🌤️"],
+      ["20/12/2026", "27°C", "18°C", "Parcialmente nublado", "⛅"],
+      ["21/12/2026", "26°C", "17°C", "Encoberto", "☁️"],
+      ["22/12/2026", "25°C", "16°C", "Chuva fraca", "🌧️"],
+      ["23/12/2026", "24°C", "15°C", "Chuva moderada", "🌧️"],
+      ["24/12/2026", "23°C", "14°C", "Tempestade", "⛈️"],
+    ];
+
+    expected.forEach(([date, max, min, condition, emoji], index) => {
+      const day = days[index];
+      expect(day).toHaveTextContent(date);
+      expect(day).toHaveTextContent(`Máxima: ${max}`);
+      expect(day).toHaveTextContent(`Mínima: ${min}`);
+      expect(day).toHaveTextContent(condition);
+      expect(
+        within(day).getByRole("img", { name: condition }),
+      ).toHaveTextContent(emoji);
+    });
   });
 });
