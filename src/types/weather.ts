@@ -13,6 +13,13 @@ export interface Location {
 }
 
 /** Dados de previsão do tempo (unidades SI) */
+export interface DailyWeather {
+  time: string[];
+  temperature_2m_max: number[];
+  temperature_2m_min: number[];
+  weather_code: WmoCode[];
+}
+
 export interface WeatherData {
   location: Location;
   current: {
@@ -22,6 +29,7 @@ export interface WeatherData {
     wind_speed_10m: number;
     relative_humidity_2m: number;
   };
+  daily: DailyWeather;
 }
 
 /** Estado de uma requisição assíncrona */
