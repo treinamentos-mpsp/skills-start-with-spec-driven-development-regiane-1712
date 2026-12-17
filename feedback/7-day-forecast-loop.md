@@ -1,30 +1,33 @@
 # Loop de feedback: previsão de 7 dias
 
-## Feedback relatado
+## Comandos e estados
 
-O usuário relatou que `pnpm build` falhou após `WeatherData` ganhar `daily`
-obrigatório: as fixtures tipadas em `src/hooks/useWeather.test.ts` e
-`src/components/WeatherCard.test.tsx` não fornecem `daily`. A saída do comando
-não foi fornecida.
+| Comando | Estado |
+|---|---|
+| `pnpm lint` | `<verde ou vermelho>` |
+| `pnpm build` | `<verde ou vermelho>` |
+| `pnpm test` | `<verde ou vermelho>` |
+| `pnpm test:e2e` | `<verde ou vermelho>` |
 
-## Impacto e decisão
+## Evidências
 
-A falha bloqueia a validação do incremento de previsão diária, incluindo
-CA5.1–CA5.3. Não há evidência relatada de falha desses comportamentos em
-execução. O replanejamento em `plans/weather-app-plan.md` prevê ajustar as duas
-fixtures ao contrato existente, sem mudar a spec, e revalidar o build e os
-testes relacionados.
+- `<resumo verificável da saída de lint e build>`
+- `<quantidade de testes Vitest aprovados ou mensagem da falha>`
+- `<quantidade de testes Playwright aprovados ou mensagem da falha>`
 
-## Artefatos de replanejamento
+## Critérios afetados
 
-- `plans/weather-app-plan.md`
-- `tasks/weather-app-tasks.md`
+`<CA5.1, CA5.2, CA5.3 ou nenhum; explique a relação com eventual falha>`
 
-## Revalidação
+## Decisão de planejamento
 
-- `pnpm build`: verde; TypeScript e Vite concluíram com sucesso.
-- `pnpm test src/hooks/useWeather.test.ts src/components/WeatherCard.test.tsx`:
-  verde; 2 arquivos e 4 testes aprovados.
+`<seguir sem mudança porque tudo passou, ou registrar o diagnóstico e o
+ajuste mínimo que precisa entrar primeiro no Plan>`
 
-As duas fixtures foram atualizadas. A apresentação da previsão e a validação
-completa permanecem para as tasks seguintes.
+## Artefatos alterados
+
+`<nenhum, ou paths alterados após o replanejamento>`
+
+## Resultado da revalidação
+
+`<comandos repetidos, estados finais e evidência de que o loop terminou>`
