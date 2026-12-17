@@ -92,3 +92,21 @@ representam o mesmo dia.
 
 A cobertura de F2 permanece nos testes existentes de serviço, componente e
 E2E para detectar regressão do clima atual.
+
+## Iteração por feedback
+
+- **Comando e sintoma relatado:** `pnpm build` falhou após `WeatherData`
+  ganhar `daily` obrigatório; as fixtures tipadas em
+  `src/hooks/useWeather.test.ts` e `src/components/WeatherCard.test.tsx` não
+  fornecem esse campo. A saída do comando não foi fornecida.
+- **Hipótese:** as fixtures ficaram incompatíveis com o contrato de
+  `WeatherData` ao acrescentar a previsão diária obrigatória.
+- **Decisão mínima:** acrescentar `daily` válido às duas fixtures, preservando
+  os dados e os testes existentes. Não tornar o campo opcional: a spec e o
+  contrato de previsão permanecem inalterados.
+- **Derivados:** registrar o trabalho nas tasks e, na próxima execução,
+  ajustar apenas as duas fixtures; não há mudança de comportamento ou de spec.
+- **Revalidação esperada:** executar `pnpm build` e os testes relacionados de
+  `src/hooks/useWeather.test.ts` e `src/components/WeatherCard.test.tsx`
+  (`pnpm test src/hooks/useWeather.test.ts src/components/WeatherCard.test.tsx`);
+  registrar os resultados reais no feedback antes de concluir o loop.
